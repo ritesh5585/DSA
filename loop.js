@@ -187,3 +187,81 @@ function checkHarshad(n) {
 console.log(checkHarshad(18)) // For example, 18 is a Harshad number because 1+ 8 = 9, and 18 % 9
 // == 0.
 
+function checkAbundant(n) {
+    let temp = n
+    let sum = 0
+
+    for (let i = 1; i < n; i++) {
+        if (n % i === 0) {
+            sum += i
+        }
+
+    }
+    return sum > n ? "Yes" : "No"
+}
+checkAbundant(12)
+
+function primeFactors(n) { //finding prime factor of number
+    let res = []
+    if (n < 2) return "NO prime factors"
+
+    for (let i = 2; i <= n; i++) {
+        while (n % i === 0) {
+            res.push(i)
+            n = n / i
+        }
+    }
+    return res.join(" ")
+}
+console.log(primeFactors(12))
+
+function solve(n) { //give the sum of the digits of the square of the number
+    let saq = n * n, digits = 0, sum = 0
+
+    while (saq > 0) {
+        sum += saq % 10
+
+        saq = Math.floor(saq / 10)
+    }
+    return sum === n ? "Yes" : "No"
+}
+console.log(solve(9))
+
+function checkArmstrong(n) {
+    let temp = n, digits = 0, sum = 0, pow = 0
+    while (n > 0) {
+        pow++
+    }
+
+}
+console.log(checkAbundant(153))
+
+function checkArmstrong(n) { // give a number which is equal to the sum of its owned digit raised to the power
+    let temp = n, digits = 0, sum = 0, pow = 0
+    while (temp > 0) {
+        pow++
+        temp = Math.floor(temp / 10);
+    }
+    temp = n
+    while (temp > 0) {
+        digits = temp % 10
+        sum += digits ** pow
+
+        temp = Math.floor(temp / 10)
+    }
+
+    return sum === n ? "Armstrong" : "Not Armstrong"
+}
+
+console.log(checkAbundant(153))
+
+// Final Master Formula (Ab Kabhi Galti Nahi Hogi)
+
+// 1. 1 se N tak ginti chalani hai (Factors, Prime, Abundant, Power, Factorial)?
+// 👉 for loop lagao (kyunki start, end, aur i++ sab ek jagah safe rehte hain).
+// 2. Number ko % 10 aur / 10 se todna hai (Reverse, Palindrome, Sum of Digits, Harshad, Strong)?
+// 👉 while (n > 0) lagao (kyunki for loop mein i aur n takra kar loop beech mein tod denge).
+// 3. n = 0 par bhi kam se kam 1 baar chalana hai (Count Digits ya Menu/Password prompt)?
+// 👉 do...while lagao.
+// 4. Array ki values chahiye?
+// 👉 for...of lagao (for...in sirf { object } ke liye chhod do).

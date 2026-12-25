@@ -11,7 +11,7 @@ function simplesearch(list, item) {
     let steps = 0;
 
     for(let i =0; i < list.length; i++){
-        steps++; // Har check par 1 step badhao
+        steps++;
         if(list[i] === item){
             console.log(`Simple Search: ${steps} steps mein mila!`);
             return i;
@@ -27,7 +27,7 @@ function binarySearch(list, item) {
     let steps = 0;
 
     while (low <= high) {
-        steps++; // Har check par 1 step badhao
+        steps++;
         let mid = Math.floor((low + high) / 2); 
         let guess = list[mid];
 
@@ -48,3 +48,4 @@ function binarySearch(list, item) {
 
 binarySearch(myList, target);
 simpleSearch(myList, target);
+
